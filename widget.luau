@@ -33,7 +33,7 @@ local function boolCfg(key, fallback)
   return value
 end
 
--- Cor de destaque escolhida nas configurações; vazio = tema padrão.
+-- Accent color from settings; empty = default theme.
 local function accent(fallback)
   local value = noctalia.getConfig("accent_color")
   if type(value) ~= "string" or value == "" then
@@ -95,7 +95,7 @@ local function uptimeText(seconds)
   return string.format("%dmin", minutes)
 end
 
--- "132 GB (34%)" ou só "34%" quando o GB não vem no snapshot.
+-- "132 GB (34%)" or just "34%" when the snapshot has no GB value.
 local function diskText(label, pct, usedGb)
   local value = tonumber(pct)
   if value == nil then
@@ -318,7 +318,7 @@ local function render()
       glyph = "apps",
       glyphSize = 14,
       variant = "ghost",
-      tooltip = tr("services.open", "Serviços"),
+      tooltip = tr("services.open", "Services"),
       onClick = "onServicesClick",
     })
   end

@@ -1,7 +1,7 @@
 --!nonstrict
 -- server-metrics / panel.luau
--- Painel de atalhos: lista os serviços configurados em "services"
--- (Configurações → Plugins → Server 50) e abre cada um no navegador.
+-- Shortcuts panel: lists the services configured in "services"
+-- (Settings → Plugins → Server Monitor) and opens each one in the browser.
 
 local opener = require("./lib/open.luau")
 
@@ -30,7 +30,7 @@ local function openUrl(url)
   opener.open(url)
 end
 
--- ── ícones por serviço ─────────────────────────────────────────────────────
+-- ── per-service icons ──────────────────────────────────────────────────────
 
 local SERVICE_GLYPHS = {
   adguard = "shield",
@@ -80,7 +80,7 @@ end
 
 local function header()
   local ok = snapshot ~= nil and snapshot.ok == true
-  local status = tr("services.status_offline", "servidor offline")
+  local status = tr("services.status_offline", "server offline")
 
   if ok then
     local parts = { tostring(snapshot.host or cfg("ssh_host", "myserver")) }
@@ -97,7 +97,7 @@ local function header()
     ui.glyph({ name = "apps", size = 20, color = "primary" }),
     ui.column({ gap = 1, flexGrow = 1 }, {
       ui.label({
-        text = tr("services.title", "Serviços"),
+        text = tr("services.title", "Services"),
         fontSize = 16,
         fontWeight = "bold",
         color = "on_surface",
@@ -113,7 +113,7 @@ local function header()
       glyph = "close",
       glyphSize = 14,
       variant = "ghost",
-      tooltip = tr("services.close", "Fechar"),
+      tooltip = tr("services.close", "Close"),
       onClick = function()
         panel.close()
       end,
@@ -158,7 +158,7 @@ local function footer()
   return ui.row({ gap = 8, align = "center" }, {
     ui.button({
       glyph = "layout-dashboard",
-      text = tr("services.cockpit", "Abrir Cockpit"),
+      text = tr("services.cockpit", "Open Cockpit"),
       variant = "primary",
       flexGrow = 1,
       onClick = function()
@@ -169,7 +169,7 @@ local function footer()
     ui.button({
       glyph = "refresh",
       variant = "secondary",
-      tooltip = tr("services.refresh", "Atualizar agora"),
+      tooltip = tr("services.refresh", "Refresh now"),
       onClick = function()
         noctalia.state.set(REFRESH, noctalia.nowMs())
       end,
@@ -187,7 +187,7 @@ local function render()
     rows[#rows + 1] = ui.label({
       text = tr(
         "services.empty",
-        "Nenhum serviço configurado. Adicione pares nome → URL em Configurações → Plugins → Server 50."
+        "No services configured. Add name → URL pairs in Settings → Plugins → Server Monitor."
       ),
       fontSize = 11,
       color = "on_surface_variant",

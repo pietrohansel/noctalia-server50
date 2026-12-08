@@ -1,12 +1,12 @@
 id = "pietro/server50"
 name = "Server Monitor"
-version = "1.4.0"
-plugin_api = 33
+version = "1.4.1"
+plugin_api = 43
 author = "pietrohansel"
 license = "MIT"
 icon = "server"
 description = "Server health in the bar: CPU temperature and usage, RAM, load and containers, with one click to open Cockpit."
-tags = ["system", "monitoring", "server", "bar", "ssh"]
+tags = ["system", "hardware", "bar", "desktop", "panel", "utility"]
 dependencies = ["openssh", "jq"]
 
 # ── Settings (plugin-level: shared by the widget and the service) ────────────

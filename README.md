@@ -1,4 +1,4 @@
-# Server — a server health widget for Noctalia
+# Server Monitor for Noctalia
 
 A [Noctalia](https://github.com/noctalia-dev/noctalia) plugin that monitors a
 remote Linux server over SSH: CPU, RAM, temperature, disk, battery and Docker
@@ -8,9 +8,12 @@ qBittorrent…).
 
 ![Desktop card](screenshot.png)
 
-```
-[server] 42° · 7% · 42%  [apps]
-```
+## Plugin
+
+| Field | Value |
+| --- | --- |
+| ID | `pietro/server50` |
+| Entries | Bar widget: `widget`; desktop widget: `desktop`; panel: `services`; service: `monitor` |
 
 ## Features
 
@@ -30,27 +33,13 @@ qBittorrent…).
   last error in the tooltip
 - English and Brazilian Portuguese translations
 
-## How it works
-
-The plugin has four entries:
-
-| Entry | Role |
-|---|---|
-| `monitor` (service) | every N seconds runs the collector on the server over SSH and publishes a snapshot into `noctalia.state` |
-| `widget` (bar) | reads the snapshot and draws the bar, tooltip and services button |
-| `desktop` (desktop widget) | reads the same snapshot and draws the desktop card |
-| `services` (panel) | lists the configured services and opens each link in the browser |
-
-The collector is **read-only**: it reads `/proc`, `/sys/class/hwmon`, `df`,
-`docker ps` and the battery sysfs entries. It only writes a tiny CPU-usage cache
-in `$XDG_RUNTIME_DIR` to compute the usage delta between two reads.
-
 ## Requirements
 
-- Noctalia with plugin support (`plugin_api = 33`)
-- `ssh` and `jq` on the local machine
-- On the server: `jq`, and access to the Docker socket (user in the `docker`
-  group) if you want the container count — otherwise the field shows `—`
+- Noctalia with plugin support (`plugin_api = 43`)
+- `openssh` — the plugin runs `ssh` in batch mode to poll the server
+- `jq` on the local machine; the remote collector also uses `jq` to build the snapshot
+- On the server: access to the Docker socket (user in the `docker` group) if you
+  want the container count — otherwise the field shows `—`
 - A passwordless SSH key for the configured host (the widget runs without a
   terminal)
 
@@ -63,7 +52,8 @@ scp scripts/server-metrics.sh myserver:/usr/local/bin/server-metrics.sh
 ssh myserver 'chmod +x /usr/local/bin/server-metrics.sh'
 ```
 
-2. Clone the plugin into your Noctalia plugins directory:
+2. Install the plugin from the Noctalia plugin store, or clone it into the local
+   plugins directory:
 
 ```bash
 git clone https://github.com/pietrohansel/noctalia-server50 \
@@ -76,8 +66,8 @@ git clone https://github.com/pietrohansel/noctalia-server50 \
 noctalia msg plugins enable pietro/server50
 ```
 
-4. Add `server50` to a bar in `~/.local/state/noctalia/settings.toml` (this is
-   the effective file; `~/.config/noctalia/config.toml` is legacy):
+4. Add `server50` to a bar in `~/.local/state/noctalia/settings.toml` (the
+   effective file; `~/.config/noctalia/config.toml` is legacy):
 
 ```toml
 [widget.server50]
@@ -94,9 +84,17 @@ center = [ "group:g2", "server50" ]
 
 5. `noctalia msg config-reload`
 
-Then open **Settings → Plugins → Server** and set `ssh_host` to your
+Then open **Settings → Plugins → Server Monitor** and set `ssh_host` to your
 `~/.ssh/config` alias (or `user@ip`), plus `remote_script` and `cockpit_url` if
 they differ from the defaults.
+
+## Usage
+
+### Bar widget
+
+Add the `pietro/server50:widget` entry to a bar (see the installation steps).
+The bar shows the icon plus the metrics enabled in the widget settings. Left
+click opens Cockpit; right click forces a refresh.
 
 ### Desktop card
 
@@ -127,9 +125,21 @@ type = "pietro/server50:desktop"
 `noctalia msg config-reload`. You can also drag/resize it with Noctalia's
 desktop widget editor.
 
-## Service buttons
+### Services panel
 
-In **Settings → Plugins → Server** the controls sit above the catalog:
+Open the panel from the apps button (`▦`) next to the bar widget, from **see
+all** on the card, or directly:
+
+```sh
+noctalia msg panel-toggle pietro/server50:services
+```
+
+The panel lists the configured services with icon, name and URL, and also has
+**Open Cockpit** and **Refresh now**.
+
+### Service buttons
+
+In **Settings → Plugins → Server Monitor** the controls sit above the catalog:
 
 1. **Button count** — how many card buttons appear (0–12).
 2. **Card buttons** — ordered list of names. The list order is the order on the
@@ -142,24 +152,10 @@ Example: catalog with AdGuard, Cockpit, Jellyfin, Nextcloud, NPM and
 qBittorrent; list `Jellyfin, AdGuard, Cockpit` and count `3` shows exactly those
 three, in that order. The rest stays available through **view all**.
 
-Each catalog pair becomes:
-
-- a desktop card button, if the name is in the list and within the configured
-  count;
-- a row in the services panel with icon, name and URL.
-
 The icon is picked from the name (AdGuard → shield, Jellyfin → TV, Nextcloud →
 cloud, qBittorrent → download, Cockpit → dashboard; unknown names use `link`).
 
-To open the panel:
-
-- click the apps button (`▦`) next to the bar widget; or
-- click **view all** on the card, when the catalog has more services than the
-  displayed buttons.
-
-The panel also has **Open Cockpit** and **Refresh now**.
-
-## Cockpit session
+### Cockpit session
 
 The Cockpit session cookie expires when the window/tab is closed — there is no
 "remember me". To avoid logging in on every click, the plugin opens Cockpit in a
@@ -181,9 +177,9 @@ Known limitations:
   authentication — possible, but it is a server/browser configuration, not a
   widget tweak.
 
-## Configuration
+## Settings
 
-Plugin settings (Settings → Plugins → Server):
+Plugin settings (Settings → Plugins → Server Monitor):
 
 | Key | Default | Purpose |
 |---|---|---|
@@ -208,10 +204,25 @@ Card settings: `show_disk`, `show_battery`, `show_containers`, `show_uptime`,
 ### Collector options
 
 `server-metrics.sh` reads the data mount from `DISK_PATH` (default `/srv`). If
-your data lives elsewhere, run it with `DISK_PATH=/mnt/data
-/usr/local/bin/server-metrics.sh`, or edit the variable at the top of the
-script. The snapshot keeps the keys `srv_pct`/`srv_used_gb` regardless of the
-path.
+your data lives elsewhere, run it with
+`DISK_PATH=/mnt/data /usr/local/bin/server-metrics.sh`, or edit the variable at
+the top of the script. The snapshot keeps the keys `srv_pct`/`srv_used_gb`
+regardless of the path.
+
+## How it works
+
+The plugin has four entries:
+
+| Entry | Role |
+|---|---|
+| `monitor` (service) | every N seconds runs the collector on the server over SSH and publishes a snapshot into `noctalia.state` |
+| `widget` (bar) | reads the snapshot and draws the bar, tooltip and services button |
+| `desktop` (desktop widget) | reads the same snapshot and draws the desktop card |
+| `services` (panel) | lists the configured services and opens each link in the browser |
+
+The collector is **read-only**: it reads `/proc`, `/sys/class/hwmon`, `df`,
+`docker ps` and the battery sysfs entries. It only writes a tiny CPU-usage cache
+in `$XDG_RUNTIME_DIR` to compute the usage delta between two reads.
 
 ## Snapshot format
 
@@ -241,9 +252,17 @@ path.
 | frozen data with `?` | service stopped — `noctalia msg plugins list` |
 | panel opens empty | no valid `name → URL` pair in `services` |
 
-`plugin_api = 33` uses `noctalia.runAsync` with an argv form (no shell). If
-Noctalia refuses to load the plugin, check `noctalia msg plugins list` and the
-log at `~/.cache/noctalia/noctalia.log`.
+If Noctalia refuses to load the plugin, check `noctalia msg plugins list` and
+the log at `~/.cache/noctalia/noctalia.log`.
+
+## Notes
+
+- The plugin spawns `ssh` (batch mode) every `poll_seconds` and `jq` locally.
+  The remote collector is executed over SSH and never writes to the server
+  beyond the CPU cache in `$XDG_RUNTIME_DIR`.
+- The Brave app window is spawned only when you click Cockpit and
+  `cockpit_app_window` is enabled. Focusing it uses `hyprctl` on Hyprland.
+- No data is sent anywhere except to the SSH host you configure.
 
 ## License
 

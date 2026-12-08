@@ -60,7 +60,7 @@ local function boolCfg(key, fallback)
   return value
 end
 
--- Cor de destaque escolhida nas configurações; vazio = tema padrão.
+-- Accent color from settings; empty = default theme.
 local function accent(fallback)
   local value = noctalia.getConfig("accent_color")
   if type(value) ~= "string" or value == "" then
@@ -69,7 +69,7 @@ local function accent(fallback)
   return value
 end
 
--- ── atalhos de serviços ────────────────────────────────────────────────────
+-- ── service shortcuts ──────────────────────────────────────────────────────
 
 local SERVICE_GLYPHS = {
   adguard = "shield",
@@ -133,7 +133,7 @@ local function selectedButtons()
   local list = {}
 
   if type(raw) == "table" then
-    -- Ordem e seleção definidas pelo usuário.
+    -- Order and selection set by the user.
     for _, name in ipairs(raw) do
       if type(name) == "string" then
         local svc = catalogEntry(name)
@@ -143,7 +143,7 @@ local function selectedButtons()
       end
     end
   else
-    -- Fallback: primeiros 6 do catálogo, em ordem alfabética.
+    -- Fallback: first 6 from the catalog, alphabetically.
     local all = servicesList()
     for i = 1, math.min(#all, 6) do
       list[#list + 1] = all[i]
@@ -185,7 +185,7 @@ local function servicesBlock()
   local block = {
     ui.separator({ thickness = 1, color = "outline_variant/0.5" }),
     ui.label({
-      text = tr("services.title", "Serviços"),
+      text = tr("services.title", "Services"),
       fontSize = 10,
       color = "on_surface_variant",
     }),
@@ -220,7 +220,7 @@ local function servicesBlock()
 
   if total > #list then
     block[#block + 1] = ui.button({
-      text = tr("services.more", "ver todos"),
+      text = tr("services.more", "see all"),
       glyph = "apps",
       variant = "ghost",
       controlSize = "sm",
@@ -240,7 +240,7 @@ local function gaugeBar(ratio, color)
     height = 5,
     radius = 3,
     fill = color,
-    track = "surface_variant/0.6",
+    track = "surface_container/0.6",
   })
 end
 
@@ -268,7 +268,7 @@ local function detailRow(glyph, text)
   })
 end
 
--- "132 GB · 34%" (ou só a porcentagem quando o coletor não manda o GB).
+-- "132 GB · 34%" (or just the percentage when the collector sends no GB).
 local function diskText(label, pct, usedGb)
   local value = tonumber(pct)
   if value == nil then
@@ -313,7 +313,7 @@ local function render()
     hostName = tostring(cfg("ssh_host", "myserver"))
   end
 
-  -- Offline: mesmo layout, com "—" no lugar dos valores.
+  -- Offline: same layout, with "—" in place of the values.
   local muted = "on_surface_variant"
 
   local bodyRows = {}
@@ -322,7 +322,7 @@ local function render()
   bodyRows[#bodyRows + 1] = ui.row({ align = "center", gap = 8 }, {
     ui.glyph({ name = headerGlyph, size = 18, color = statusColor }),
     ui.label({
-      text = ok and hostName or tr("desktop.offline", "servidor offline"),
+      text = ok and hostName or tr("desktop.offline", "server offline"),
       fontSize = 14,
       fontWeight = "bold",
       color = "on_surface",
@@ -333,7 +333,7 @@ local function render()
 
   bodyRows[#bodyRows + 1] = ui.separator({ thickness = 1, color = "outline_variant/0.5" })
 
-  -- CPU (sempre visível; offline mostra "—")
+  -- CPU (always visible; offline shows "—")
   local cpuColor = muted
   if ok then
     cpuColor = temp ~= nil and temp >= warnTemp and "error" or accent("primary")
@@ -350,7 +350,7 @@ local function render()
     cpuColor
   )
 
-  -- RAM (sempre visível; offline mostra "—")
+  -- RAM (always visible; offline shows "—")
   local ramColor = muted
   if ok then
     ramColor = ramPct ~= nil and ramPct >= warnRam and "error" or accent("primary")
@@ -370,7 +370,7 @@ local function render()
     ramColor
   )
 
-  -- Armazenamento (sempre visível; offline mostra "—")
+  -- Storage (always visible; offline shows "—")
   if boolCfg("show_disk", true) then
     local diskPct = ok and snap.disk and tonumber(snap.disk.srv_pct) or nil
     local diskUsedGb = ok and snap.disk and tonumber(snap.disk.srv_used_gb) or nil
@@ -390,7 +390,7 @@ local function render()
     )
   end
 
-  -- Bateria (sempre visível quando habilitada; offline mostra "—")
+  -- Battery (always visible when enabled; offline shows "—")
   if boolCfg("show_battery", true) then
     local batColor = muted
     if ok then
@@ -402,7 +402,7 @@ local function render()
     end
     bodyRows[#bodyRows + 1] = metricBlock(
       batGlyph,
-      tr("desktop.battery", "Bateria"),
+      tr("desktop.battery", "Battery"),
       {
         metricValue(
           "battery",
@@ -415,7 +415,7 @@ local function render()
     )
   end
 
-  -- Containers e uptime (sempre visíveis; offline mostra "—")
+  -- Containers and uptime (always visible; offline shows "—")
   local details = {}
   if boolCfg("show_containers", true) then
     local running, total = nil, nil
@@ -437,7 +437,7 @@ local function render()
     bodyRows[#bodyRows + 1] = ui.row({ gap = 12, align = "center" }, details)
   end
 
-  -- Área de métricas: clique esquerdo abre o Cockpit; direito atualiza.
+  -- Metrics area: left click opens Cockpit; right click refreshes.
   local sections = {
     ui.column({ gap = 10, onClick = "openCockpit", onRightClick = "onRightClick" }, bodyRows),
   }

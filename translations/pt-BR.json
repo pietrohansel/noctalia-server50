@@ -1,73 +1,125 @@
 {
-  "settings.ssh_host.label": "Host SSH",
-  "settings.ssh_host.description": "Alias do ~/.ssh/config (ou usuario@endereco) usado para chegar ao servidor.",
-  "settings.remote_script.label": "Script de métricas",
-  "settings.remote_script.description": "Caminho do coletor somente-leitura executado via SSH.",
-  "settings.cockpit_url.label": "URL do Cockpit",
-  "settings.cockpit_url.description": "Aberto com clique esquerdo.",
-  "settings.cockpit_app_window.label": "Janela dedicada do Cockpit",
-  "settings.cockpit_app_window.description": "Abre o Cockpit numa janela própria do Brave e foca a janela existente em vez de abrir duplicatas. Mantenha a janela aberta para continuar logado.",
-  "settings.poll_seconds.label": "Intervalo de atualização",
-  "settings.poll_seconds.description": "Segundos entre consultas SSH.",
-  "settings.warn_temp_c.label": "Aviso de temperatura",
-  "settings.warn_temp_c.description": "Temperatura de CPU em que o widget fica vermelho.",
-  "settings.warn_ram_pct.label": "Aviso de RAM",
-  "settings.warn_ram_pct.description": "Percentual de RAM em que o widget fica vermelho.",
-  "settings.accent_color.label": "Cor de destaque",
-  "settings.accent_color.description": "Cor do ícone e das métricas. Vazio usa o tema.",
-  "settings.glyph.label": "Ícone",
-  "settings.glyph.description": "Ícone exibido quando o servidor responde.",
-  "settings.show_temp.label": "Mostrar temperatura",
-  "settings.show_temp.description": "Exibe a temperatura da CPU na barra.",
-  "settings.show_cpu.label": "Mostrar uso da CPU",
-  "settings.show_cpu.description": "Exibe o percentual de uso da CPU ao lado da temperatura.",
-  "settings.show_ram.label": "Mostrar RAM",
-  "settings.show_ram.description": "Exibe o percentual de RAM na barra.",
-  "settings.show_load.label": "Mostrar load",
-  "settings.show_load.description": "Exibe a média de carga de 1 minuto na barra.",
-  "widget.offline": "offline",
-  "widget.stale": "desatualizado",
-  "tip.error": "Erro",
-  "tip.last_ok": "Último dado",
-  "tip.online": "online",
-  "tip.cpu": "CPU",
-  "tip.ram": "RAM",
-  "tip.swap": "Swap",
-  "tip.disk": "Disco",
-  "tip.containers": "Containers",
-  "tip.running": "ativos",
-  "tip.uptime": "Uptime",
-  "tip.left_click": "Clique esquerdo",
-  "tip.open_cockpit": "Abrir Cockpit",
-  "tip.right_click": "Clique direito",
-  "tip.refresh": "Atualizar agora",
-  "settings.show_disk.label": "Mostrar disco",
-  "settings.show_disk.description": "Inclui o uso de /srv no cartão da área de trabalho.",
-  "settings.show_battery.label": "Mostrar bateria",
-  "settings.show_battery.description": "Inclui a porcentagem da bateria do notebook no cartão da área de trabalho.",
-  "settings.show_containers.label": "Mostrar containers",
-  "settings.show_containers.description": "Inclui a contagem de containers ativos no cartão.",
-  "settings.show_uptime.label": "Mostrar uptime",
-  "settings.show_uptime.description": "Inclui o uptime do servidor no cartão.",
-  "desktop.offline": "servidor offline",
-  "desktop.offline_hint": "sem dados — verifique o SSH do serviço",
-  "desktop.cpu": "CPU",
-  "desktop.ram": "RAM",
-  "desktop.battery": "Bateria",
-  "settings.services.label": "Botões de serviços",
-  "settings.services.description": "Catálogo nome → URL. Os botões do cartão usam os nomes escolhidos em “Botões do cartão”; o painel lista o catálogo inteiro.",
-  "settings.show_services.label": "Mostrar botões de serviços",
-  "settings.show_services.description": "Exibe atalhos para os serviços configurados.",
-  "services.title": "Serviços",
-  "services.open": "Serviços",
-  "services.more": "ver todos",
-  "services.empty": "Nenhum serviço configurado. Adicione pares nome → URL em Configurações → Plugins → Server Monitor.",
-  "services.cockpit": "Abrir Cockpit",
-  "services.refresh": "Atualizar agora",
-  "services.close": "Fechar",
-  "services.status_offline": "servidor offline",
-  "settings.card_buttons.label": "Botões do cartão",
-  "settings.card_buttons.description": "Nomes dos serviços na ordem de exibição. Adicione ou remova linhas para escolher quais serviços e quantos aparecem no cartão. Os nomes precisam ser iguais aos da lista de serviços.",
-  "settings.card_button_count.label": "Quantidade de botões",
-  "settings.card_button_count.description": "Quantos botões do cartão mostrar, a partir do topo da lista. 0 oculta todos."
+  "settings": {
+    "ssh_host": {
+      "label": "Host SSH",
+      "description": "Alias do ~/.ssh/config (ou usuario@endereco) usado para chegar ao servidor."
+    },
+    "remote_script": {
+      "label": "Script de métricas",
+      "description": "Caminho do coletor somente-leitura executado via SSH."
+    },
+    "cockpit_url": {
+      "label": "URL do Cockpit",
+      "description": "Aberto com clique esquerdo."
+    },
+    "cockpit_app_window": {
+      "label": "Janela dedicada do Cockpit",
+      "description": "Abre o Cockpit numa janela própria do Brave e foca a janela existente em vez de abrir duplicatas. Mantenha a janela aberta para continuar logado."
+    },
+    "poll_seconds": {
+      "label": "Intervalo de atualização",
+      "description": "Segundos entre consultas SSH."
+    },
+    "warn_temp_c": {
+      "label": "Aviso de temperatura",
+      "description": "Temperatura de CPU em que o widget fica vermelho."
+    },
+    "warn_ram_pct": {
+      "label": "Aviso de RAM",
+      "description": "Percentual de RAM em que o widget fica vermelho."
+    },
+    "accent_color": {
+      "label": "Cor de destaque",
+      "description": "Cor do ícone e das métricas. Vazio usa o tema."
+    },
+    "glyph": {
+      "label": "Ícone",
+      "description": "Ícone exibido quando o servidor responde."
+    },
+    "show_temp": {
+      "label": "Mostrar temperatura",
+      "description": "Exibe a temperatura da CPU na barra."
+    },
+    "show_cpu": {
+      "label": "Mostrar uso da CPU",
+      "description": "Exibe o percentual de uso da CPU ao lado da temperatura."
+    },
+    "show_ram": {
+      "label": "Mostrar RAM",
+      "description": "Exibe o percentual de RAM na barra."
+    },
+    "show_load": {
+      "label": "Mostrar load",
+      "description": "Exibe a média de carga de 1 minuto na barra."
+    },
+    "show_disk": {
+      "label": "Mostrar disco",
+      "description": "Inclui o uso de /srv no cartão da área de trabalho."
+    },
+    "show_battery": {
+      "label": "Mostrar bateria",
+      "description": "Inclui a porcentagem da bateria do notebook no cartão da área de trabalho."
+    },
+    "show_containers": {
+      "label": "Mostrar containers",
+      "description": "Inclui a contagem de containers ativos no cartão."
+    },
+    "show_uptime": {
+      "label": "Mostrar uptime",
+      "description": "Inclui o uptime do servidor no cartão."
+    },
+    "services": {
+      "label": "Botões de serviços",
+      "description": "Catálogo nome → URL. Os botões do cartão usam os nomes escolhidos em “Botões do cartão”; o painel lista o catálogo inteiro."
+    },
+    "show_services": {
+      "label": "Mostrar botões de serviços",
+      "description": "Exibe atalhos para os serviços configurados."
+    },
+    "card_buttons": {
+      "label": "Botões do cartão",
+      "description": "Nomes dos serviços na ordem de exibição. Adicione ou remova linhas para escolher quais serviços e quantos aparecem no cartão. Os nomes precisam ser iguais aos da lista de serviços."
+    },
+    "card_button_count": {
+      "label": "Quantidade de botões",
+      "description": "Quantos botões do cartão mostrar, a partir do topo da lista. 0 oculta todos."
+    }
+  },
+  "widget": {
+    "offline": "offline",
+    "stale": "desatualizado"
+  },
+  "tip": {
+    "error": "Erro",
+    "last_ok": "Último dado",
+    "online": "online",
+    "cpu": "CPU",
+    "ram": "RAM",
+    "swap": "Swap",
+    "disk": "Disco",
+    "containers": "Containers",
+    "running": "ativos",
+    "uptime": "Uptime",
+    "left_click": "Clique esquerdo",
+    "open_cockpit": "Abrir Cockpit",
+    "right_click": "Clique direito",
+    "refresh": "Atualizar agora"
+  },
+  "desktop": {
+    "offline": "servidor offline",
+    "offline_hint": "sem dados — verifique o SSH do serviço",
+    "cpu": "CPU",
+    "ram": "RAM",
+    "battery": "Bateria"
+  },
+  "services": {
+    "title": "Serviços",
+    "open": "Serviços",
+    "more": "ver todos",
+    "empty": "Nenhum serviço configurado. Adicione pares nome → URL em Configurações → Plugins → Server Monitor.",
+    "cockpit": "Abrir Cockpit",
+    "refresh": "Atualizar agora",
+    "close": "Fechar",
+    "status_offline": "servidor offline"
+  }
 }
