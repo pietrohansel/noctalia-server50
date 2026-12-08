@@ -30,7 +30,7 @@
     },
     "accent_color": {
       "label": "Cor de destaque",
-      "description": "Cor do ícone e das métricas. Vazio usa o tema."
+      "description": "Cor do ícone e das métricas. Vazio usa o tema. Hex (#rrggbb) ou papel da paleta; vazio mantém a cor do layout."
     },
     "glyph": {
       "label": "Ícone",
